@@ -1,0 +1,14 @@
+[project]
+description     = "Book library backend"
+name            = "book-library-backend"
+readme          = "README.md"
+requires-python = ">=3.13, <3.16.0"
+version         = "0.1.1"
+
+dependencies = [
+  "alembic>=1.20.1",
+  "fastapi[standard]",
+  "psycopg[binary]>=3.3.11",
+  "pydantic-settings>=2.16.4",
+  "sqlalchemy>=2.1.10",
+]

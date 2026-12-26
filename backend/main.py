@@ -1,11 +1,13 @@
 from fastapi import FastAPI
 
+from src.schemas import NewBook
+
 app = FastAPI()
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
+@app.post("/newBook/")
+def create_item(newBook: NewBook):
+    return newBook
 
-@app.get("items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
+@app.get("Books/{book_id}")
+def read_item(book_id: int, q: str | None = None):
+    return {"book_id": book_id, "q": q}
