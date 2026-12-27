@@ -1,3 +1,4 @@
+"""This defines the structure of the new entries of items to the DB."""
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 

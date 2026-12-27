@@ -1,6 +1,6 @@
 """This builds the infrastructure for the connection of the database to the backend."""
 
-from collections.abc import Iterator
+# from collections.abc import Iterator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -13,6 +13,6 @@ SessionLocal = sessionmaker(bind=engine)
 class Base(DeclarativeBase):
     pass
 
-def get_session() -> Iterator[Session]:
-    with SessionLocal() as session:
+def get_session():
+    with Session(engine) as session:
         yield session
