@@ -1,0 +1,20 @@
+import httpx
+
+class LibraryClient:
+    """This is the API client for the library backend to for the CRUD functions of the postgred DB."""
+
+    def __init__(
+            self,
+            library_url: str,
+            timeout: float = 20,
+        ):
+        self._http = httpx.Client(base_url=library_url, timeout=timeout)
+
+    def search_book(self, query: str) -> httpx.Response:
+        return self._http.get("/books", params={"q": query})
+    
+    def post_book(self, title: str, authors: str) -> httpx.Response:
+        return self._http.post(
+            "/books",
+            json={"title": title, "authors": authors},
+        )

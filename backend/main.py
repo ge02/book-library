@@ -1,11 +1,11 @@
-"""This is the main script that puts all components form ``src/`` together and runs the backend.
+"""Entry point of the backend: creates the FastAPI app and defines the endpoints.
 
-Statement to start the backend: psql --version\ncreatedb librarys
+Start the backend from inside ``backend/``: uv run fastapi dev main.py
 """
 
 from typing import Annotated
 
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, status
 from sqlalchemy.orm import Session
 
 from src.models import BookModel
@@ -16,8 +16,8 @@ app = FastAPI()
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
-@app.post("/Book/")
-def create_item(book: BookCreate, session: SessionDep):
+@app.post("/books", response_model=BookRead, status_code=status.HTTP_201_CREATED)
+def create_book(book: BookCreate, session: SessionDep):
     # convert pydantic-format into alchemy-format
     db_book = BookModel(**book.model_dump())
     session.add(db_book)
@@ -25,6 +25,6 @@ def create_item(book: BookCreate, session: SessionDep):
     session.refresh(db_book)
     return db_book
 
-@app.get("/Books/{book_id}")
+@app.get("/books/{book_id}")
 def read_item(book_id: int, q: str | None = None):
     return {"book_id": book_id, "q": q}
