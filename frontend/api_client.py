@@ -18,3 +18,6 @@ class LibraryClient:
             "/books",
             json={"title": title, "authors": authors, "isbn": isbn},
         )
+
+    def get_book_by_id(self, book_id: int) -> httpx. Response:
+        return self._http.get(f"/books/{book_id}")

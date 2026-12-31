@@ -5,7 +5,6 @@ It holds no endpoints or logic, so it stays small however many features the app 
 
 Start the backend from inside ``backend/``: uv run fastapi dev main.py
 """
-
 from fastapi import FastAPI
 
 from routers.books_router import BooksRouter
