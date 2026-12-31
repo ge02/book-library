@@ -1,4 +1,16 @@
-"""This defines the structure of the new entries of items to the DB."""
+"""These are the API schemas (data contract).
+
+The schemas describe the data going in and out of the API, written as Pydantic classes:
+- one class = the shape of one request/response
+
+FastAPI uses them to validate incoming requests (types, ``min_lenght``)j and to turn responses into JSON.
+There can be seeral schemas per table, because each action needs different fields:
+- ``BookCreate``is what a client may send (no ``id``, ``status``, or ``created_at``, the database sets them)
+- ``BookRead``is what a clinet gets back. ``from_attributes=True`` lets it be built directly from a ``BookModel``
+
+The schemas know nothing about the database. How the data is stored is defined in ``models.py``.
+
+"""
 
 from datetime import datetime
 
