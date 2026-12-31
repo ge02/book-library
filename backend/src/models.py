@@ -17,6 +17,7 @@ class BookModel(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str]
     authors: Mapped[str]
+    isbn: Mapped[str | None]
     status: Mapped[BookStatus] = mapped_column(
         Enum(
             BookStatus,

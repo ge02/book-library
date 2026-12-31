@@ -21,8 +21,13 @@ st.markdown("Adding books:")
 with st.form("add_book_form"):
     add_book_title = st.text_input(label="Add book title")
     add_book_author = st.text_input(label="Add book author")
+    add_book_isbn = st.text_input(label="Add book ISBN (optional)")
     submitted = st.form_submit_button(label="Add book")
 
 if submitted:
-    response = client.post_book(title=add_book_title, authors=add_book_author)
+    response = client.post_book(
+        title=add_book_title,
+        authors=add_book_author,
+        isbn=add_book_isbn
+    )
     st.markdown(f"The status of adding a book: {response.status_code}")

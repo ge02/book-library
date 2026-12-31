@@ -13,8 +13,8 @@ class LibraryClient:
     def search_book(self, query: str) -> httpx.Response:
         return self._http.get("/books", params={"q": query})
     
-    def post_book(self, title: str, authors: str) -> httpx.Response:
+    def post_book(self, title: str, authors: str, isbn: str | None) -> httpx.Response:
         return self._http.post(
             "/books",
-            json={"title": title, "authors": authors},
+            json={"title": title, "authors": authors, "isbn": isbn},
         )

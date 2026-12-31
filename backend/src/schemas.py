@@ -8,8 +8,9 @@ from src.models import BookStatus
 
 # TODO: think about other validation methods other than min_lenght=3, e.g. what about the book ``It`` by Stephen King
 class BookCreate(BaseModel):
-    title: str = Field(min_length=3)
-    authors: str = Field(min_length=3)
+    title: str = Field(min_length=1)
+    authors: str = Field(min_length=1)
+    isbn: str | None = None
 
 class BookRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -17,5 +18,6 @@ class BookRead(BaseModel):
     id: int
     title: str
     authors: str
+    isbn: str | None
     status: BookStatus
     created_at: datetime
