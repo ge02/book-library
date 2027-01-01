@@ -3,7 +3,7 @@ import os
 import streamlit as st
 from dotenv import load_dotenv
 
-from api_client import LibraryClient
+from api_client import LibraryClient, LibraryApiError
 
 load_dotenv() # copies the values from .env into the environment
 
@@ -34,32 +34,48 @@ with st.form("add_book_form"):
 
 # Button functions
 if submitted:
-    response = client.post_book(
-        title=add_book_title,
-        authors=add_book_author,
-        isbn=add_book_isbn
-    )
-    st.markdown(f"The status of adding a book: {response.status_code}")
+    try:
+        book = client.post_book(
+            title=add_book_title,
+            authors=add_book_author,
+            isbn=add_book_isbn
+        )
+    except LibraryApiError as e:
+        st.error(e.reason)
+    else:
+        st.success(f"Added '{book.title}' (id {book.id}).")
+
 
 if searched:
-    response = client.search_book(
-        query=book_title
-    )
-
-    if response.status_code == 200:
-        books = response.json()
+    try:
+        books = client.search_books(query=book_title)
+    except LibraryApiError as e:
+        st.error(e.reason)
+    else: # else as in what happens if the program does not catch an exception while trying books = client.search_books()
         if books:
-            st.dataframe(books)
+            st.dataframe([
+                {
+                    "Title": book.title,
+                    "Authors": book.authors,
+                    "ISBN": book.isbn,
+                    "Available": book.status == "available",
+                }
+                for book in books
+            ])
         else:
             st.info("No books found.")
-    else:
-        st.error(f"Search failed: {response.status_code}")
 
 if searched_id:
-    response = client.get_book_by_id(book_id=book_id)
-    if response.status_code == 200:
-        st.dataframe(response.json())
-    elif response.status_code == 404:
-        st.error(f"No book found with id {book_id}")
+    try:
+        book = client.get_book_by_id(book_id=book_id)
+    except LibraryApiError as e:
+        st.error(e.reason)
     else:
-        st.error(f"Search failed: {response.status_code}")
+        st.dataframe([
+            {
+                "Title": book.title,
+                "Authors": book.authors,
+                "ISBN": book.isbn,
+                "Available": book.status == "available",
+            }
+        ])
